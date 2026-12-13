@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google" content="notranslate">
+<title>Evolve 3 - Reading Exam | Ms. Ramezanzadeh</title>
+<style>
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none}
+input{user-select:text;-webkit-user-select:text}
+body{margin:0;font-family:Segoe UI,Tahoma,sans-serif;background:#f4f6f9;color:#1e293b;line-height:1.65}
+.wrap{max-width:820px;margin:20px auto;padding:0 14px}
+.card{background:#fff;border-radius:12px;padding:24px;box-shadow:0 4px 14px rgba(0,0,0,.07);border:1px solid #e2e8f0}
+.head{text-align:center;border-bottom:2px solid #1e3a5f;padding-bottom:14px;margin-bottom:20px}
+.head h1{margin:0;font-size:1.35rem;color:#1e3a5f}
+.head p{margin:5px 0 0;font-weight:600;color:#475569;font-size:.92rem}
+.bar{position:sticky;top:0;z-index:99;background:#1e3a5f;color:#fff;padding:10px 16px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.timer{font-size:1.1rem;font-weight:800;background:rgba(255,255,255,.18);padding:4px 12px;border-radius:6px}
+.warn-red{background:#dc2626!important}
+.passage{background:#f8fafc;border:1px solid #cbd5e1;border-left:5px solid #1e3a5f;border-radius:10px;padding:20px 22px;margin-bottom:24px;font-size:1.02rem;color:#0f172a}
+.passage h2{margin:0 0 10px;font-size:1.18rem;color:#1e3a5f}
+.passage p{margin:0 0 12px;text-align:justify}
+.passage p:last-child{margin-bottom:0}
+.sec{background:#f1f5f9;border-left:4px solid #1e3a5f;padding:8px 12px;font-weight:700;color:#1e3a5f;margin:22px 0 14px}
+.q{margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid #e2e8f0}
+.qt{font-weight:600;margin-bottom:8px}
+.opt{display:block;padding:8px 12px;margin:5px 0;border:1px solid #cbd5e1;border-radius:8px;cursor:pointer}
+.opt input{margin-right:8px}
+.txt{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:1rem;margin-top:6px}
+.btn{background:#1e3a5f;color:#fff;border:none;padding:14px;border-radius:8px;font-size:1.05rem;font-weight:700;cursor:pointer;width:100%;margin-top:16px}
+.btn:disabled{background:#94a3b8}
+.hide{display:none!important}
+.pill{display:inline-block;background:#dcfce7;color:#166534;border:1px solid #86efac;padding:8px 18px;border-radius:99px;font-weight:700;margin:12px 0}
+.pill.lock{background:#fee2e2;color:#991b1b;border-color:#fca5a5}
+.rst{margin-top:24px;background:transparent;color:#94a3b8;border:1px solid #e2e8f0;padding:6px 12px;border-radius:6px;font-size:.8rem;cursor:pointer}
+</style>
+</head>
+<body oncontextmenu="return false;">
+<div class="wrap">
+
+  <!-- START SCREEN -->
+  <div id="pStart" class="card">
+    <div class="head">
+      <h1>EVOLVE 3 — READING EXAM (Units 4, 5 &amp; 6)</h1>
+      <p>Teacher: Ms. Ramezanzadeh • Level: Pre-Intermediate / B1</p>
+    </div>
+    <ul style="padding-left:18px;color:#334155;margin-bottom:18px">
+      <li><strong>Open in Chrome or Safari</strong> (do not open inside Bale).</li>
+      <li>Total Reading Time: <strong>15 Minutes</strong> | <strong>10 Questions</strong>.</li>
+      <li><strong>Strict Rule:</strong> Once you click Start, closing or refreshing this page will immediately lock your exam.</li>
+      <li>Do not switch tabs or leave this page during the exam (warnings are recorded).</li>
+    </ul>
+    <label for="sName" style="font-weight:700">Enter Your Full Name (English):</label>
+    <input type="text" id="sName" class="txt" placeholder="e.g., Sara Ahmadi" autocomplete="off">
+    <p id="err" style="color:#dc2626;font-size:.9rem;display:none">Please enter your full name first.</p>
+    <button type="button" id="btnStart" class="btn" onclick="startNow()">Start Reading Exam</button>
+    <div id="codeCheck" style="margin-top:12px;text-align:center;font-size:.78rem;color:#94a3b8">Checking script...</div>
+  </div>
+
+  <!-- EXAM SCREEN -->
+  <div id="pExam" class="hide">
+    <div class="bar">
+      <div>
+        <div style="font-size:.8rem;opacity:.9">Teacher: Ms. Ramezanzadeh</div>
+        <div id="showName" style="font-weight:700"></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <span id="wBadge" style="font-size:.8rem;background:rgba(255,255,255,.15);padding:4px 8px;border-radius:6px">Warnings: 0</span>
+        <div class="timer" id="tBox">15:00</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="passage">
+        <h2>Green Valley Eco-Camp: A Weekend to Remember</h2>
+        <p>
+          Next Friday, twenty students from Oakridge High School are going to travel to Green Valley for a two-day eco-camp. Their science teacher, Mr. Harris, is organizing the trip to teach students how to protect local forests. According to the schedule, the bus is leaving the school gate at 7:30 a.m., and everyone is bringing reusable water bottles and cloth bags. "Unless we reduce plastic waste in our daily lives, our local parks will face serious damage," Mr. Harris told the class yesterday.
+        </p>
+        <p>
+          For Sarah, one of the students, this trip brings back strong memories of last year's camp. While she and her friends were setting up their tent near the river last autumn, a sudden thunderstorm hit the valley. Within minutes, heavy rain flooded their campsite, and their backpacks got completely wet. At first, Sarah felt shocked and extremely annoyed because she had forgotten to pack a waterproof jacket. Fortunately, the camp rangers arrived quickly in a van and moved everyone to a warm wooden cabin. Sarah was deeply relieved when she finally sat beside the fireplace with a hot cup of tea.
+        </p>
+        <p>
+          This year, the organizers have prepared much better. There are enough waterproof tents for everyone, and the rangers have already checked the weather forecast. However, the camp still has strict rules: visitors must not make too much noise at night, and they cannot leave any garbage behind. If the weather stays sunny on Saturday afternoon, the students will plant fifty young oak trees before returning home.
+        </p>
+      </div>
+
+      <div class="sec">A) Choose the correct answer (A, B, or C):</div>
+
+      <div class="q">
+        <div class="qt">1. Why is Mr. Harris organizing the trip to Green Valley?</div>
+        <label class="opt"><input type="radio" name="q1" value="A"> A) To celebrate the end of the school year</label>
+        <label class="opt"><input type="radio" name="q1" value="B"> B) To teach students how to protect local forests</label>
+        <label class="opt"><input type="radio" name="q1" value="C"> C) To test new waterproof camping equipment</label>
+      </div>
+
+      <div class="q">
+        <div class="qt">2. What was Sarah doing when the thunderstorm started last year?</div>
+        <label class="opt"><input type="radio" name="q2" value="A"> A) Drinking tea beside a fireplace</label>
+        <label class="opt"><input type="radio" name="q2" value="B"> B) Planting young oak trees</label>
+        <label class="opt"><input type="radio" name="q2" value="C"> C) Setting up a tent near the river</label>
+      </div>
+
+      <div class="q">
+        <div class="qt">3. Why did Sarah feel annoyed during the storm?</div>
+        <label class="opt"><input type="radio" name="q3" value="A"> A) The camp rangers arrived too late.</label>
+        <label class="opt"><input type="radio" name="q3" value="B"> B) She had forgotten to bring a waterproof jacket.</label>
+        <label class="opt"><input type="radio" name="q3" value="C"> C) Other visitors were making too much noise.</label>
+      </div>
+
+      <div class="q">
+        <div class="qt">4. What will the students do on Saturday afternoon if the weather is sunny?</div>
+        <label class="opt"><input type="radio" name="q4" value="A"> A) Plant fifty young oak trees</label>
+        <label class="opt"><input type="radio" name="q4" value="B"> B) Clean up the river bank</label>
+        <label class="opt"><input type="radio" name="q4" value="C"> C) Stay inside the wooden cabin</label>
+      </div>
+
+      <div class="sec">B) Decide if each statement is True or False:</div>
+
+      <div class="q">
+        <div class="qt">5. The bus is leaving the school gate at 7:30 a.m. next Friday.</div>
+        <label class="opt"><input type="radio" name="q5" value="True"> True</label>
+        <label class="opt"><input type="radio" name="q5" value="False"> False</label>
+      </div>
+
+      <div class="q">
+        <div class="qt">6. Last autumn, Sarah felt relieved as soon as the thunderstorm began.</div>
+        <label class="opt"><input type="radio" name="q6" value="True"> True</label>
+        <label class="opt"><input type="radio" name="q6" value="False"> False</label>
+      </div>
+
+      <div class="q">
+        <div class="qt">7. This year, there are not enough waterproof tents for all the students.</div>
+        <label class="opt"><input type="radio" name="q7" value="True"> True</label>
+        <label class="opt"><input type="radio" name="q7" value="False"> False</label>
+      </div>
+
+      <div class="sec">C) Complete each sentence with ONE to THREE words from the text:</div>
+
+      <div class="q">
+        <div class="qt">8. Every student is bringing cloth bags and _______________________.</div>
+        <input type="text" id="q8" class="txt" placeholder="Write the missing words..." autocomplete="off">
+      </div>
+
+      <div class="q">
+        <div class="qt">9. Last year, the camp rangers took the students to a _______________________.</div>
+        <input type="text" id="q9" class="txt" placeholder="Write the missing words..." autocomplete="off">
+      </div>
+
+      <div class="q" style="border:none">
+        <div class="qt">10. Visitors are not allowed to make _______________________ at night.</div>
+        <input type="text" id="q10" class="txt" placeholder="Write the missing words..." autocomplete="off">
+      </div>
+
+      <button type="button" id="btnSub" class="btn" onclick="submitNow(false)">Submit Reading Exam</button>
+    </div>
+  </div>
+
+  <!-- RESULT / LOCKED SCREEN -->
+  <div id="pRes" class="card hide" style="text-align:center">
+    <div class="head">
+      <h1 id="rHead">READING EXAM SUBMITTED</h1>
+      <p>Teacher: Ms. Ramezanzadeh • Evolve 3 (Units 4, 5 &amp; 6)</p>
+    </div>
+    <div style="font-size:1.1rem;font-weight:700" id="rName"></div>
+    <div style="color:#64748b;font-size:.9rem" id="rTime"></div>
+    <div class="pill" id="rPill">Answers Recorded for Ms. Ramezanzadeh</div>
+    <p id="rMsg" style="margin-top:12px;color:#334155">Your Reading Exam has been submitted. Take a screenshot as backup.</p>
+    <button type="button" id="btnRst" class="rst" onclick="resetNow()">Teacher Reset</button>
+  </div>
+
+</div>
+
+<script>
+var URL_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSdZWAoQt5xkDO2A2PfIb_JaBfAXYaMHcDypOmrcD899v3jbLw/formResponse";
+var E_NAME = "entry.1635475923";
+var E_SCORE = "entry.2140258268";
+var E_DETAILS = "entry.1753254402";
+var E_WARN = "entry.1447762135";
+var E_TIME = "entry.1205006335";
+
+var PIN = "8787";
+var KEY = "ramezanzadeh_evolve3_read_15m_v13";
+var TOTAL = 900;
+var rem = 900;
+var tmr = null;
+var warns = 0;
+var started = false;
+var done = false;
+
+document.getElementById("codeCheck").textContent = "Code Status: Ready (15m - v13)";
+
+function showEnd(name, time, text, locked) {
+  document.getElementById("pStart").classList.add("hide");
+  document.getElementById("pExam").classList.add("hide");
+  document.getElementById("pRes").classList.remove("hide");
+  document.getElementById("rName").textContent = "Student: " + name;
+  document.getElementById("rTime").textContent = (locked ? "Locked at: " : "Submitted: ") + time;
+  var pill = document.getElementById("rPill");
+  pill.textContent = text;
+  if (locked) {
+    document.getElementById("rHead").textContent = "EXAM LOCKED";
+    pill.classList.add("lock");
+    document.getElementById("rMsg").textContent = "You closed or refreshed the page after starting. Your attempt is locked. Contact Ms. Ramezanzadeh.";
+  } else {
+    document.getElementById("rHead").textContent = "READING EXAM SUBMITTED";
+    pill.classList.remove("lock");
+    document.getElementById("rMsg").textContent = "Your Reading Exam has been submitted. Please take a screenshot as backup.";
+  }
+}
+
+try {
+  var saved = localStorage.getItem(KEY);
+  if (saved) {
+    var obj = JSON.parse(saved);
+    if (obj.status === "submitted") {
+      showEnd(obj.name, obj.time, "Previously Submitted & Recorded", false);
+    } else {
+      showEnd(obj.name, obj.time, "Exam Locked (Page Closed or Refreshed)", true);
+    }
+  }
+} catch (e) {}
+
+function startNow() {
+  var n = document.getElementById("sName").value.trim();
+  if (n.length < 2) {
+    document.getElementById("err").style.display = "block";
+    return;
+  }
+  document.getElementById("err").style.display = "none";
+  document.getElementById("showName").textContent = "Student: " + n;
+  var now = new Date().toLocaleString();
+  try {
+    localStorage.setItem(KEY, JSON.stringify({ name: n, time: now, status: "started" }));
+  } catch (e) {}
+  started = true;
+  document.getElementById("pStart").classList.add("hide");
+  document.getElementById("pExam").classList.remove("hide");
+  tmr = setInterval(function () {
+    if (done) return;
+    rem--;
+    var m = Math.floor(rem / 60);
+    var s = rem % 60;
+    var box = document.getElementById("tBox");
+    box.textContent = (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+    if (rem <= 60) box.classList.add("warn-red");
+    if (rem <= 0) {
+      clearInterval(tmr);
+      submitNow(true);
+    }
+  }, 1000);
+}
+
+document.addEventListener("visibilitychange", function () {
+  if (started && !done && document.hidden) {
+    warns++;
+    document.getElementById("wBadge").textContent = "Warnings: " + warns;
+  }
+});
+
+function rv(name) {
+  var el = document.querySelector('input[name="' + name + '"]:checked');
+  return el ? el.value : "No Answer";
+}
+function tv(id) {
+  var v = document.getElementById(id).value.trim();
+  return v ? v : "No Answer";
+}
+
+function submitNow(auto) {
+  if (done) return;
+  if (!auto && !confirm("Are you sure you want to submit your Reading Exam?")) return;
+  done = true;
+  clearInterval(tmr);
+
+  var sb = document.getElementById("btnSub");
+  sb.disabled = true;
+  sb.textContent = "Submitting...";
+
+  var n = document.getElementById("sName").value.trim();
+  var q1 = rv("q1"), q2 = rv("q2"), q3 = rv("q3"), q4 = rv("q4");
+  var q5 = rv("q5"), q6 = rv("q6"), q7 = rv("q7");
+  var q8 = tv("q8"), q9 = tv("q9"), q10 = tv("q10");
+
+  var ok1 = q1 === "B", ok2 = q2 === "C", ok3 = q3 === "B", ok4 = q4 === "A";
+  var ok5 = q5 === "True", ok6 = q6 === "False", ok7 = q7 === "False";
+
+  var cnt = (ok1 ? 1 : 0) + (ok2 ? 1 : 0) + (ok3 ? 1 : 0) + (ok4 ? 1 : 0) + (ok5 ? 1 : 0) + (ok6 ? 1 : 0) + (ok7 ? 1 : 0);
+
+  var sp = TOTAL - Math.max(rem, 0);
+  var sm = Math.floor(sp / 60), ss = sp % 60;
+  var tStr = (sm < 10 ? "0" : "") + sm + ":" + (ss < 10 ? "0" : "") + ss + (auto ? " (Auto)" : "");
+
+  var scoreStr = "Reading Auto (Q1-Q7): " + cnt + "/7 + Q8-Q10";
+  var detStr = "[READING EXAM]\n" +
+    "Q1: " + q1 + (ok1 ? " (OK)" : " (Key: B)") + "\n" +
+    "Q2: " + q2 + (ok2 ? " (OK)" : " (Key: C)") + "\n" +
+    "Q3: " + q3 + (ok3 ? " (OK)" : " (Key: B)") + "\n" +
+    "Q4: " + q4 + (ok4 ? " (OK)" : " (Key: A)") + "\n" +
+    "Q5: " + q5 + (ok5 ? " (OK)" : " (Key: True)") + "\n" +
+    "Q6: " + q6 + (ok6 ? " (OK)" : " (Key: False)") + "\n" +
+    "Q7: " + q7 + (ok7 ? " (OK)" : " (Key: False)") + "\n" +
+    "Q8: " + q8 + " [Key: reusable water bottles]\n" +
+    "Q9: " + q9 + " [Key: warm wooden cabin]\n" +
+    "Q10: " + q10 + " [Key: too much noise]";
+
+  var fd = new URLSearchParams();
+  fd.append(E_NAME, n);
+  fd.append(E_SCORE, scoreStr);
+  fd.append(E_DETAILS, detStr);
+  fd.append(E_WARN, String(warns));
+  fd.append(E_TIME, tStr);
+
+  var ts = new Date().toLocaleString();
+  try {
+    localStorage.setItem(KEY, JSON.stringify({ name: n, time: ts, status: "submitted" }));
+  } catch (e) {}
+
+  fetch(URL_FORM, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: fd.toString()
+  }).then(function () {
+    showEnd(n, ts, "Answers Sent to Ms. Ramezanzadeh's Sheet", false);
+  }).catch(function () {
+    showEnd(n, ts, "Submitted (Take a screenshot as backup)", false);
+  });
+}
+
+function resetNow() {
+  var c = prompt("Enter Teacher Reset PIN:");
+  if (c === PIN) {
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    location.reload();
+  } else if (c !== null) {
+    alert("Incorrect PIN.");
+  }
+}
+</script>
+</body>
+</html>
