@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google" content="notranslate" />
+  <title>Evolve 3 - Reading Exam | Ms. Ramezanzadeh</title>
+  <style>
+    :root {
+      --primary: #1e3a5f;
+      --accent: #2563eb;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --border: #cbd5e1;
+      --danger: #dc2626;
+    }
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    input, textarea {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .container {
+      max-width: 820px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+      border: 1px solid #e2e8f0;
+    }
+    .header-banner {
+      text-align: center;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+    .header-banner h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      color: var(--primary);
+    }
+    .header-banner p {
+      margin: 6px 0 0;
+      font-weight: 600;
+      color: #475569;
+      font-size: 0.95rem;
+    }
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
+    }
+    .timer-box {
+      font-size: 1.15rem;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 4px 14px;
+      border-radius: 6px;
+      letter-spacing: 1px;
+    }
+    .timer-warning {
+      background: var(--danger) !important;
+    }
+    .passage-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 20px 22px;
+      margin-bottom: 28px;
+      font-size: 1.02rem;
+      color: #0f172a;
+    }
+    .passage-box h2 {
+      margin-top: 0;
+      font-size: 1.2rem;
+      color: var(--primary);
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .passage-box p {
+      margin: 0 0 14px;
+      text-align: justify;
+    }
+    .passage-box p:last-child {
+      margin-bottom: 0;
+    }
+    .section-title {
+      background: #f1f5f9;
+      border-left: 4px solid var(--primary);
+      padding: 8px 14px;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 26px 0 16px;
+      font-size: 1rem;
+    }
+    .question-block {
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .question-text {
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .option-label {
+      display: block;
+      padding: 9px 12px;
+      margin: 6px 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      background: #fff;
+    }
+    .option-label input {
+      margin-right: 10px;
+    }
+    .text-input, .textarea-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.98rem;
+      font-family: inherit;
+      margin-top: 6px;
+    }
+    .textarea-input {
+      min-height: 68px;
+      resize: vertical;
+    }
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 14px 22px;
+      border-radius: 8px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 18px;
+    }
+    .btn:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+    }
+    .hidden {
+      display: none !important;
+    }
+    .score-card {
+      text-align: center;
+    }
+    .status-pill {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      margin: 14px 0;
+    }
+  </style>
+</head>
+<body oncontextmenu="return false;">
+
+<div class="container">
+
+  <!-- START SCREEN -->
+  <div id="startScreen" class="card">
+    <div class="header-banner">
+      <h1>EVOLVE 3 — READING EXAM (Units 4, 5 & 6)</h1>
+      <p>Teacher: Ms. Ramezanzadeh • Level: Pre-Intermediate / B1</p>
+    </div>
+
+    <ul style="padding-left: 20px; color: #334155; margin-bottom: 20px;">
+      <li>Total Reading Time: <strong>10 Minutes</strong>.</li>
+      <li>Read the passage carefully and answer all <strong>12 questions</strong>.</li>
+      <li>Do not switch tabs or leave this page during the exam (warnings are recorded).</li>
+      <li>You have only <strong>1 attempt</strong>.</li>
+    </ul>
+
+    <label for="studentName" style="font-weight: 700;">Enter Your Full Name (English):</label>
+    <input type="text" id="studentName" class="text-input" placeholder="e.g., Sara Ahmadi" autocomplete="off" />
+    <p id="nameError" style="color: #dc2626; font-size: 0.9rem; display: none;">Please enter your full name first.</p>
+
+    <button class="btn" onclick="startExam()">Start Reading Exam</button>
+  </div>
+
+  <!-- EXAM SCREEN -->
+  <div id="examScreen" class="hidden">
+    <div class="top-bar">
+      <div>
+        <div style="font-size: 0.82rem; opacity: 0.9;">Teacher: Ms. Ramezanzadeh</div>
+        <div id="displayStudentName" style="font-weight: 700;"></div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <span id="warnBadge" style="font-size: 0.82rem; background: rgba(255,255,255,0.15); padding: 4px 10px; border-radius: 6px;">Warnings: 0</span>
+        <div class="timer-box" id="timerDisplay">10:00</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <!-- READING PASSAGE -->
+      <div class="passage-box">
+        <h2>A Surprising Weekend at Green Lake</h2>
+        <p>
+          Last Saturday afternoon, Maya and her cousin Leo decided to visit Green Lake, a quiet nature park just outside their town. They expected to see clear water, tall trees, and families enjoying picnics. At first, Maya felt amazed by the peaceful view. However, while they were walking along the path near the water, they suddenly noticed a serious problem. There was too much plastic trash on the grass, and too many empty bottles were floating near the shore. There were only a few small trash cans in the whole park, and clearly there were not enough recycling bins for all the visitors.
+        </p>
+        <p>
+          Maya felt both shocked and annoyed by the mess. Instead of just complaining, she took several clear photos of the area and shared them on a neighborhood social media page that evening. Within two hours, dozens of local residents left comments under her post. Many people were worried because they knew that if this bad habit didn't change soon, the lake would become too polluted for the fish and birds. By Sunday morning, Maya felt much more relieved because more than twenty neighbors volunteered to help clean up the park together.
+        </p>
+        <p>
+          Now, Maya and the volunteers have a clear plan for next weekend. They are meeting at the main entrance of Green Lake at 8:00 a.m. next Sunday. They are going to collect all the plastic waste and separate it for recycling. In addition, Maya is going to put up colorful signs to remind visitors to take their trash home. The local council also promised to provide enough new recycling bins before the end of the month. As Maya wrote on her page, "Unless there is a heavy storm on Sunday, we will finish cleaning the entire shore before noon!"
+        </p>
+      </div>
+
+      <!-- PART A -->
+      <div class="section-title">A) Answer the following questions in your own words (Do NOT copy full sentences directly from the text):</div>
+
+      <div class="question-block">
+        <div class="question-text">1. Why did Maya's mood change while she and Leo were walking near the water?</div>
+        <textarea id="q1" class="textarea-input" placeholder="Write your answer..."></textarea>
+      </div>
+
+      <div class="question-block">
+        <div class="question-text">2. How did the neighbors react to Maya's social media post, and what were they worried about?</div>
+        <textarea id="q2" class="textarea-input" placeholder="Write your answer..."></textarea>
+      </div>
+
+      <div class="question-block">
+        <div class="question-text">3. Under what condition will Maya and the volunteers stop or cancel their plan on Sunday?</div>
+        <textarea id="q3" class="textarea-input" placeholder="Write your answer..."></textarea>
+      </div>
+
+      <div class="question-block">
+        <div class="question-text">4. Apart from collecting trash, what else is Maya going to do at the park?</div>
+        <textarea id="q4" class="textarea-input" placeholder="Write your answer..."></textarea>
+      </div>
+
+      <!-- PART B -->
+      <div class="section-title">B) Choose the best option (A, B, or C):</div>
+
+      <div class="question-block">
+        <div class="question-text">5. What does the word <em>"them"</em> in the sentence <em>"...and shared them on a neighborhood social media page..."</em> refer to?</div>
+        <label class="option-label"><input type="radio" name="q5" value="A"> A) The visitors</label>
+        <label class="option-label"><input type="radio" name="q5" value="B"> B) The photos of the mess</label>
+        <label class="option-label"><input type="radio" name="q5" value="C"> C) The recycling bins</label>
+      </div>
+
+      <div class="question-block">
+        <div class="question-text">6. Which statement is TRUE according to the text?</div>
+        <label class="option-label"><input type="radio" name="q6" value="A"> A) Maya and Leo went to Green Lake specifically to collect trash.</label>
+        <label class="option-label"><input type="radio" name="q6" value="B"> B) Light rain will stop the volunteers from cleaning the park on Sunday.</label>
+        <label class="option-label"><input type="radio" name="q6" value="C"> C) Maya believes bad habits will eventually harm the lake's wildlife.</label>
+      </div>
+
+      <!-- PART C -->
+      <div class="section-title">C) Find words in the text that match these definitions (Write ONE word for each):</div>
+
+      <div class="question-block">
+        <div class="question-text">7. very surprised and upset:</div>
+        <input type="text" id="q7" class="text-input" placeholder="One word from the text..." autocomplete="off" />
+      </div>
+
+      <div class="question-block">
+        <div class="question-text">8. calm and quiet, without any worry or excitement:</div>
+        <input type="text" id="q8" class="text-input" placeholder="One word from the text..." autocomplete="off" />
+      </div>
+
+      <div class="question-block">
+        <div class="question-text">9. things you do regularly without thinking:</div>
+        <input type="text" id="q9" class="text-input" placeholder="One word from the text..." autocomplete="off" />
+      </div>
+
+      <div class="question-block">
+        <div class="question-text">10. people who offer to do a job without being paid:</div>
+        <input type="text" id="q10" class="text-input" placeholder="One word from the text..." autocomplete="off" />
+      </div>
+
+      <div class="question-block">
+        <div class="question-text">11. to give or supply something that people need:</div>
+        <input type="text" id="q11" class="text-input" placeholder="One word from the text..." autocomplete="off" />
+      </div>
+
+      <div class="question-block" style="border-bottom: none;">
+        <div class="question-text">12. to make someone remember to do something:</div>
+        <input type="text" id="q12" class="text-input" placeholder="One word from the text..." autocomplete="off" />
+      </div>
+
+      <button type="button" id="submitBtn" class="btn" onclick="submitExam(false)">Submit Reading Exam</button>
+    </div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div id="resultScreen" class="card hidden score-card">
+    <div class="header-banner">
+      <h1>READING EXAM SUBMITTED</h1>
+      <p>Teacher: Ms. Ramezanzadeh • Evolve 3 (Units 4, 5 & 6)</p>
+    </div>
+
+    <div style="font-size: 1.15rem; font-weight: 700;" id="resName"></div>
+    <div style="color: #64748b; font-size: 0.9rem;" id="resTime"></div>
+
+    <div class="status-pill" id="syncStatus">Answers Recorded for Ms. Ramezanzadeh</div>
+
+    <p style="margin-top: 14px; color: #334155;">
+      Your Reading Exam has been submitted. Please take a screenshot of this confirmation screen as backup.
+    </p>
+  </div>
+
+</div>
+
+<script>
+  const FORM_ACTION_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdZWAoQt5xkDO2A2PfIb_JaBfAXYaMHcDypOmrcD899v3jbLw/formResponse";
+  const ENTRY_NAME     = "entry.1635475923";
+  const ENTRY_SCORE    = "entry.2140258268";
+  const ENTRY_DETAILS  = "entry.1753254402";
+  const ENTRY_WARNINGS = "entry.1447762135";
+  const ENTRY_TIME     = "entry.1205006335";
+
+  const EXAM_KEY = "ms_ramezanzadeh_evolve3_reading_10m_gform_v1";
+  const TOTAL_EXAM_SECONDS = 10 * 60; // 10 minutes
+  let remainingSeconds = TOTAL_EXAM_SECONDS;
+  let timerInterval = null;
+  let warningsCount = 0;
+  let examStarted = false;
+  let examSubmitted = false;
+
+  window.onload = function () {
+    const saved = localStorage.getItem(EXAM_KEY);
+    if (saved) {
+      const data = JSON.parse(saved);
+      showConfirmation(data.studentName, data.timestamp, "Previously Submitted & Recorded");
+    }
+  };
+
+  document.addEventListener("visibilitychange", function () {
+    if (examStarted && !examSubmitted && document.hidden) {
+      warningsCount++;
+      document.getElementById("warnBadge").textContent = "Warnings: " + warningsCount;
+    }
+  });
+
+  function startExam() {
+    const nameInput = document.getElementById("studentName").value.trim();
+    if (nameInput.length < 3) {
+      document.getElementById("nameError").style.display = "block";
+      return;
+    }
+    document.getElementById("nameError").style.display = "none";
+    document.getElementById("displayStudentName").textContent = "Student: " + nameInput;
+
+    examStarted = true;
+    document.getElementById("startScreen").classList.add("hidden");
+    document.getElementById("examScreen").classList.remove("hidden");
+
+    timerInterval = setInterval(updateTimer, 1000);
+  }
+
+  function updateTimer() {
+    if (examSubmitted) return;
+    remainingSeconds--;
+    const mins = Math.floor(remainingSeconds / 60);
+    const secs = remainingSeconds % 60;
+    const timerEl = document.getElementById("timerDisplay");
+
+    timerEl.textContent =
+      String(mins).padStart(2, "0") + ":" + String(secs).padStart(2, "0");
+
+    if (remainingSeconds <= 60) {
+      timerEl.classList.add("timer-warning");
+    }
+
+    if (remainingSeconds <= 0) {
+      clearInterval(timerInterval);
+      submitExam(true);
+    }
+  }
+
+  function getRadioVal(name) {
+    const el = document.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : "No Answer";
+  }
+
+  function getTextVal(id) {
+    const val = document.getElementById(id).value.trim();
+    return val ? val : "No Answer";
+  }
+
+  function submitExam(autoTimeUp) {
+    if (examSubmitted) return;
+    if (!autoTimeUp) {
+      const ok = confirm("Are you sure you want to submit your Reading Exam?");
+      if (!ok) return;
+    }
+
+    examSubmitted = true;
+    clearInterval(timerInterval);
+
+    const submitBtn = document.getElementById("submitBtn");
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Submitting Answers...";
+
+    const studentName = document.getElementById("studentName").value.trim();
+
+    const q1 = getTextVal("q1");
+    const q2 = getTextVal("q2");
+    const q3 = getTextVal("q3");
+    const q4 = getTextVal("q4");
+
+    const q5 = getRadioVal("q5");
+    const q6 = getRadioVal("q6");
+
+    const q7 = getTextVal("q7");
+    const q8 = getTextVal("q8");
+    const q9 = getTextVal("q9");
+    const q10 = getTextVal("q10");
+    const q11 = getTextVal("q11");
+    const q12 = getTextVal("q12");
+
+    let autoCorrect = 0;
+    const c5 = q5 === "B";
+    const c6 = q6 === "C";
+    const c7 = q7.toLowerCase() === "shocked";
+    const c8 = q8.toLowerCase() === "peaceful";
+    const c9 = q9.toLowerCase() === "habits";
+    const c10 = q10.toLowerCase() === "volunteers";
+    const c11 = q11.toLowerCase() === "provide";
+    const c12 = q12.toLowerCase() === "remind";
+
+    if (c5) autoCorrect++;
+    if (c6) autoCorrect++;
+    if (c7) autoCorrect++;
+    if (c8) autoCorrect++;
+    if (c9) autoCorrect++;
+    if (c10) autoCorrect++;
+    if (c11) autoCorrect++;
+    if (c12) autoCorrect++;
+
+    const spentSec = TOTAL_EXAM_SECONDS - Math.max(remainingSeconds, 0);
+    const spentMin = Math.floor(spentSec / 60);
+    const spentRemSec = spentSec % 60;
+    const timeSpentStr = String(spentMin).padStart(2, "0") + ":" + String(spentRemSec).padStart(2, "0") + (autoTimeUp ? " (Auto-Submit)" : "");
+
+    const scoreStr = "Auto: " + autoCorrect + "/8 (+ Q1-Q4 Open)";
+
+    const detailsStr =
+      "[Part A - Open]\n" +
+      "Q1: " + q1 + "\n" +
+      "Q2: " + q2 + "\n" +
+      "Q3: " + q3 + "\n" +
+      "Q4: " + q4 + "\n\n" +
+      "[Part B - MCQ]\n" +
+      "Q5: " + q5 + (c5 ? " (OK)" : " (Key: B)") + "\n" +
+      "Q6: " + q6 + (c6 ? " (OK)" : " (Key: C)") + "\n\n" +
+      "[Part C - Words]\n" +
+      "Q7: " + q7 + (c7 ? " (OK)" : " (Key: shocked)") + "\n" +
+      "Q8: " + q8 + (c8 ? " (OK)" : " (Key: peaceful)") + "\n" +
+      "Q9: " + q9 + (c9 ? " (OK)" : " (Key: habits)") + "\n" +
+      "Q10: " + q10 + (c10 ? " (OK)" : " (Key: volunteers)") + "\n" +
+      "Q11: " + q11 + (c11 ? " (OK)" : " (Key: provide)") + "\n" +
+      "Q12: " + q12 + (c12 ? " (OK)" : " (Key: remind)");
+
+    const formData = new URLSearchParams();
+    formData.append(ENTRY_NAME, studentName);
+    formData.append(ENTRY_SCORE, scoreStr);
+    formData.append(ENTRY_DETAILS, detailsStr);
+    formData.append(ENTRY_WARNINGS, String(warningsCount));
+    formData.append(ENTRY_TIME, timeSpentStr);
+
+    const timestamp = new Date().toLocaleString();
+    localStorage.setItem(EXAM_KEY, JSON.stringify({ studentName, timestamp }));
+
+    fetch(FORM_ACTION_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      body: formData.toString()
+    })
+    .then(() => {
+      showConfirmation(studentName, timestamp, "Answers Sent to Ms. Ramezanzadeh's Sheet");
+    })
+    .catch(() => {
+      showConfirmation(studentName, timestamp, "Submitted (Please take a screenshot as backup)");
+    });
+  }
+
+  function showConfirmation(name, time, statusText) {
+    document.getElementById("startScreen").classList.add("hidden");
+    document.getElementById("examScreen").classList.add("hidden");
+    document.getElementById("resultScreen").classList.remove("hidden");
+
+    document.getElementById("resName").textContent = "Student: " + name;
+    document.getElementById("resTime").textContent = "Submitted: " + time;
+    document.getElementById("syncStatus").textContent = statusText;
+  }
+</script>
+
+</body>
+</html>
